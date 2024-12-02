@@ -56,9 +56,11 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
 ## Sample Test Implementation
 ### Login Test
 
-`def test_login(self):
+```python
+def test_login(self):
     response = self.client.post(reverse('login'), {'email': 'user@example.com', 'password': 'password'})
     self.assertEqual(response.status_code, 200)`
+```
 
 ### Add Product as Admin
 
@@ -74,7 +76,8 @@ def test_add_products_superuser(self):
         "img": ""
     })
     self.assertEqual(response.status_code, 302)
-    self.assertTrue(Products.objects.filter(name='New Product').exists())```python
+    self.assertTrue(Products.objects.filter(name='New Product').exists())
+```
 
 ## Testing Coverage
 ### Tested Modules
@@ -90,7 +93,9 @@ Follow these steps to run the test suite:
 1. Navigate to the project directory.
 2. Run the Django test command:
 
-`python manage.py test`
+``` bash
+python manage.py test
+```
 
 3. Review the test results, including any failures or errors, in the console output.
 
