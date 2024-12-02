@@ -62,17 +62,17 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
 
 ### Add Product as Admin
 
-`def test_add_products_superuser(self):
-    self.client.login(username='admin', password='password')
-    response = self.client.post(reverse('add_products'), {
-        'name': 'New Product',
-        'price': 200,
-        'description': 'New Description',
-        'category': self.category.id,
-        'discount': 20,
-        "img": ""
-    })
-    self.assertEqual(response.status_code, 302)
+`def test_add_products_superuser(self):\n
+    self.client.login(username='admin', password='password')\n
+    response = self.client.post(reverse('add_products'), {\n
+        'name': 'New Product',\n
+        'price': 200,\n
+        'description': 'New Description',\n
+        'category': self.category.id,\n
+        'discount': 20,\n
+        "img": ""\n
+    })\n
+    self.assertEqual(response.status_code, 302)\n
     self.assertTrue(Products.objects.filter(name='New Product').exists())`
 
 ## Testing Coverage
