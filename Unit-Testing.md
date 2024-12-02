@@ -19,36 +19,36 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
 
 ## Test Cases Overview
 ### User Authentication
-1. Login:
+**1. Login:**
 * Verify login functionality for both valid and invalid credentials.
 * Ensure a successful login redirects users to the appropriate page.
-2. Logout:
+**2. Logout:**
 * Test the logout functionality, ensuring user sessions are terminated properly.
-3. Register:
+**3. Register:**
 * Validate successful user registration with matching passwords.
 * Test handling of mismatched passwords.
 
 ### Product Management
-1. Add Products:
+**1. Add Products:**
 * Ensure only administrators can add new products.
 * Verify all fields (e.g., name, price, category) are saved correctly in the database.
-2. Offers:
+**2. Offers:**
 * Test the application of discounts by admins.
 * Verify updates in product pricing based on discounts.
 
 ### Cart and Order Management
-1. Add to Cart:
+**1. Add to Cart:**
 * Validate adding items to the cart for authenticated users.
 * Ensure appropriate error handling for unauthenticated users.
-2. Order Tracking:
+**2. Order Tracking:**
 * Test viewing and managing order details.
 * Ensure integration of transaction data with order details.
 
 ### General Views
-1. Homepage:
+**1. Homepage:**
 * Verify the homepage displays categories, offers, and products correctly.
 * Ensure visibility of personalized cart items for authenticated users.
-2. Contact Us:
+**2. Contact Us:**
 * Test the submission of queries through the contact form.
 * Validate the storage of contact information in the database.
 
@@ -56,24 +56,24 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
 ## Sample Test Implementation
 ### Login Test
 
-`def test_login(self):`
-    `response = self.client.post(reverse('login'), {'email': 'user@example.com', 'password': 'password'})`
-    `self.assertEqual(response.status_code, 200)`
+`def test_login(self):
+    response = self.client.post(reverse('login'), {'email': 'user@example.com', 'password': 'password'})
+    self.assertEqual(response.status_code, 200)`
 
 ### Add Product as Admin
 
-`def test_add_products_superuser(self):`
-    `self.client.login(username='admin', password='password')`
-    `response = self.client.post(reverse('add_products'), {`
-        `'name': 'New Product',`
-        `'price': 200,`
-        `'description': 'New Description',`
-        `'category': self.category.id,`
-        `'discount': 20,`
-        `"img": ""`
-    `})`
-    `self.assertEqual(response.status_code, 302)`
-    `self.assertTrue(Products.objects.filter(name='New Product').exists())`
+`def test_add_products_superuser(self):
+    self.client.login(username='admin', password='password')
+    response = self.client.post(reverse('add_products'), {
+        'name': 'New Product',
+        'price': 200,
+        'description': 'New Description',
+        'category': self.category.id,
+        'discount': 20,
+        "img": ""
+    })
+    self.assertEqual(response.status_code, 302)
+    self.assertTrue(Products.objects.filter(name='New Product').exists())`
 
 ## Testing Coverage
 ### Tested Modules
