@@ -63,7 +63,7 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
 ### Add Product as Admin
 
 ```python
-`def test_add_products_superuser(self):
+def test_add_products_superuser(self):
     self.client.login(username='admin', password='password')
     response = self.client.post(reverse('add_products'), {
         'name': 'New Product',
@@ -74,7 +74,7 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
         "img": ""
     })
     self.assertEqual(response.status_code, 302)
-    self.assertTrue(Products.objects.filter(name='New Product').exists())`
+    self.assertTrue(Products.objects.filter(name='New Product').exists())```
 
 ## Testing Coverage
 ### Tested Modules
