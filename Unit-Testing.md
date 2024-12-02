@@ -62,6 +62,7 @@ We use Django's built-in testing framework, which is based on Python's _**unitte
 
 ### Add Product as Admin
 
+```python
 `def test_add_products_superuser(self):
     self.client.login(username='admin', password='password')
     response = self.client.post(reverse('add_products'), {
