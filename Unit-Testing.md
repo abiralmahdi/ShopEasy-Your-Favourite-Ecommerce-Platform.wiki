@@ -74,7 +74,7 @@ def test_add_products_superuser(self):
         "img": ""
     })
     self.assertEqual(response.status_code, 302)
-    self.assertTrue(Products.objects.filter(name='New Product').exists())```
+    self.assertTrue(Products.objects.filter(name='New Product').exists())```python
 
 ## Testing Coverage
 ### Tested Modules
